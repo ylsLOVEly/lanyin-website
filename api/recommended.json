@@ -1,0 +1,170 @@
+[
+  {
+    "id": "rec1",
+    "group": "戏腔兔",
+    "type": "翻唱",
+    "title": "探窗",
+    "description": "绝美戏腔演唱“一句一叹戏里有情痴”",
+    "date": "2022-06-16",
+    "playCount": 14935000,
+    "url": "https://www.bilibili.com/video/BV18T411G7xJ/",
+    "image": "images/tc.png"
+  },
+  {
+    "id": "rec2",
+    "group": "戏腔兔",
+    "type": "翻唱",
+    "title": "赐我",
+    "description": "戏腔演唱“花前又月下是瞬间”",
+    "date": "2022-11-18",
+    "playCount": 9438000,
+    "url": "https://www.bilibili.com/video/BV1Cv4y1m7Ub",
+    "image": "images/cw.png"
+  },
+  {
+    "id": "rec3",
+    "group": "戏腔兔",
+    "type": "翻唱",
+    "title": "盗墓笔记 · 十年人间",
+    "description": "霸气女声演唱，戏腔高能！“世人惊羡的桥段不过寻常”",
+    "date": "2022-06-17",
+    "playCount": 4620000,
+    "url": "https://www.bilibili.com/video/BV1og411Q7BT",
+    "image": "images/snrj.png"
+  },
+  {
+    "id": "rec4",
+    "group": "戏腔兔",
+    "type": "翻唱",
+    "title": "关山酒",
+    "description": "难唱！但是好听！",
+    "date": "2022-05-17",
+    "playCount": 3480000,
+    "url": "https://www.bilibili.com/video/BV1dZ4y187n2",
+    "image": "images/gsj.png"
+  },
+  {
+    "id": "rec5",
+    "group": "仙兔兔",
+    "type": "翻唱",
+    "title": "镜中渊",
+    "description": "“梦里水月镜花”空灵翻唱",
+    "date": "2022-06-14T12:09:15",
+    "playCount": 5202000,
+    "url": "https://www.bilibili.com/video/BV1y3411g7Ki/",
+    "image": "images/jzy.png"
+  },
+  {
+    "id": "rec6",
+    "group": "仙兔兔",
+    "type": "翻唱",
+    "title": "堕",
+    "description": "她是踏碎星河落入我梦境的幻想（兰音Reine）",
+    "date": "2022-09-19",
+    "playCount": 5930000,
+    "url": "https://www.bilibili.com/video/BV1DV4y1M7Lt/",
+    "image": "images/d.png"
+  },
+  {
+    "id": "rec7",
+    "group": "仙兔兔",
+    "type": "翻唱",
+    "title": "晚风作酒",
+    "description": "绝美古风翻唱",
+    "date": "2022-06-10",
+    "playCount": 3473000,
+    "url": "https://www.bilibili.com/video/BV1Na411j7Kn",
+    "image": "images/wfzj.png"
+  },
+  {
+    "id": "rec8",
+    "group": "仙兔兔",
+    "type": "翻唱",
+    "title": "海市蜃楼",
+    "description": "空灵仙气嗓音翻唱【兰音Reine】",
+    "date": "2022-02-08",
+    "playCount": 3855000,
+    "url": "https://www.bilibili.com/video/BV1WR4y177cT",
+    "image": "images/shsl.png"
+  },
+  {
+    "id": "rec9",
+    "group": "仙兔兔",
+    "type": "翻唱",
+    "title": "伪善者",
+    "description": "听到高潮段，绝对不会让你后悔",
+    "date": "2022-05-28",
+    "playCount": 4250000,
+    "url": "https://www.bilibili.com/video/BV1UF411V7TU",
+    "image": "images/wsz.png"
+  },
+  {
+    "id": "rec10",
+    "group": "仙兔兔",
+    "type": "翻唱",
+    "title": "Letting Go",
+    "description": "还能再让你心动一次吗？直击灵魂",
+    "date": "2023-06-13",
+    "playCount": 2873000,
+    "url": "https://www.bilibili.com/video/BV1wh411T7F2",
+    "image": "images/lg.png"
+  },
+  {
+    "id": "rec11",
+    "group": "魅惑兔",
+    "type": "翻唱",
+    "title": "爱如火",
+    "description": "爱如火💞...好像哪里不对劲",
+    "date": "2023-02-16",
+    "playCount": 7092000,
+    "url": "https://www.bilibili.com/video/BV1aD4y1w7S2/",
+    "image": "images/arh.png"
+  },
+  {
+    "id": "rec14",
+    "group": "仙兔兔",
+    "type": "原创",
+    "title": "捞秋月",
+    "description": "将秋月与花写作一首歌·极致BE美学",
+    "date": "2025-10-06",
+    "playCount": 209000,
+    "url": "https://www.bilibili.com/video/BV1PXx5zeEto",
+    "image": "images/lqy.png"
+  },
+  {
+    "id": "rec15",
+    "group": "仙兔兔",
+    "type": "原创",
+    "title": "三万天",
+    "description": "把女声哼唱写成歌，洗脑国风蹦迪",
+    "date": "2025-10-04",
+    "playCount": 2110000,
+    "url": "https://www.bilibili.com/video/BV1A1xJzyEbw",
+    "image": "images/swt.png"
+  },
+  {
+    "id": "rec12",
+    "group": "魅惑兔",
+    "type": "原创",
+    "title": "今夜，忘掉一切烦闷",
+    "description": "今夜，忘掉一切烦闷，与我来一场“窃窃”的暧昧",
+    "date": "2023-08-31",
+    "playCount": 4132000,
+    "url": "https://www.bilibili.com/video/BV1np4y1N74z",
+    "image": "images/qq.png"
+  },
+  {
+    "id": "rec13",
+    "group": "魅惑兔",
+    "type": "原创",
+    "title": "不知羞",
+    "description": "你还不来爱我～还在等什么～｜国风原创",
+    "date": "2025-10-01",
+    "playCount": 199000,
+    "url": "https://www.bilibili.com/video/BV1xTHHzCEeD",
+    "image": "images/bzx.png"
+  }
+  
+
+
+]

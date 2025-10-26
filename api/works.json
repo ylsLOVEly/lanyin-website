@@ -1,0 +1,145 @@
+[
+  {
+    "id": 4,
+    "title": "探窗",
+    "type": "xq",
+    "category": "戏腔兔",
+    "playCount": 14935000,
+    "date": "2022-06-16",
+    "thumbnail": "images/recommended/tc.png",
+    "bvid": "BV18T411G7xJ",
+    "description": "绝美戏腔演唱『探窗』，一句一叹戏里有情痴"
+  },
+  {
+    "id": 5,
+    "title": "赐我",
+    "type": "xq",
+    "category": "戏腔兔",
+    "playCount": 9438000,
+    "date": "2022-11-18",
+    "thumbnail": "images/recommended/cw.png",
+    "bvid": "BV1Cv4y1m7Ub",
+    "description": "戏腔演唱『赐我』，花前又月下是瞬间"
+  },
+  {
+    "id": 6,
+    "title": "盗墓笔记·十年人间",
+    "type": "xq",
+    "category": "戏腔兔",
+    "playCount": 4620000,
+    "date": "2022-06-17",
+    "thumbnail": "images/recommended/snrj.png",
+    "bvid": "BV1og411Q7BT",
+    "description": "霸气女声演唱，戏腔高能！世人惊羡的桥段不过寻常"
+  },
+  {
+    "id": 7,
+    "title": "关山酒",
+    "type": "xq",
+    "category": "戏腔兔",
+    "playCount": 3480000,
+    "date": "2022-05-17",
+    "thumbnail": "images/recommended/gsj.png",
+    "bvid": "BV1dZ4y187n2",
+    "description": "难唱！但是好听！"
+  },
+  {
+    "id": 8,
+    "title": "镜中渊",
+    "type": "xt",
+    "category": "仙兔兔",
+    "playCount": 5202000,
+    "date": "2022-06-14",
+    "thumbnail": "images/recommended/jzy.png",
+    "bvid": "BV1y3411g7Ki",
+    "description": "『镜中渊』梦里水月镜花，空灵翻唱"
+  },
+  {
+    "id": 9,
+    "title": "堕",
+    "type": "xt",
+    "category": "仙兔兔",
+    "playCount": 5930000,
+    "date": "2022-09-19",
+    "thumbnail": "images/recommended/d.png",
+    "bvid": "BV1DV4y1M7Lt",
+    "description": "她是踏碎星河落入我梦境的幻想"
+  },
+  {
+    "id": 10,
+    "title": "晚风作酒",
+    "type": "xt",
+    "category": "仙兔兔",
+    "playCount": 3473000,
+    "date": "2022-06-10",
+    "thumbnail": "images/recommended/wfzj.png",
+    "bvid": "BV1Na411j7Kn",
+    "description": "这一别待何时再相见，绝美古风翻唱"
+  },
+  {
+    "id": 11,
+    "title": "海市蜃楼",
+    "type": "xt",
+    "category": "仙兔兔",
+    "playCount": 3855000,
+    "date": "2022-02-08",
+    "thumbnail": "images/recommended/hssl.png",
+    "bvid": "BV1WR4y177cT",
+    "description": "空灵仙气嗓音翻唱，开口跪！羽化成仙"
+  },
+  {
+    "id": 12,
+    "title": "伪善者",
+    "type": "xt",
+    "category": "仙兔兔",
+    "playCount": 4250000,
+    "date": "2022-05-28",
+    "thumbnail": "images/recommended/wsz.png",
+    "bvid": "BV1UF411V7TU",
+    "description": "听到高潮段，绝对不会让你后悔"
+  },
+  {
+    "id": 13,
+    "title": "Letting Go",
+    "type": "xt",
+    "category": "仙兔兔",
+    "playCount": 2873000,
+    "date": "2022-08-15",
+    "thumbnail": "images/recommended/lg.png",
+    "bvid": "BV1wh411T7F2",
+    "description": "还能再让你心动一次吗？直击灵魂！！"
+  },
+  {
+    "id": 14,
+    "title": "爱如火",
+    "type": "mh",
+    "category": "魅惑兔",
+    "playCount": 7092000,
+    "date": "2023-02-14",
+    "thumbnail": "images/recommended/arh.png",
+    "bvid": "BV1aD4y1w7S2",
+    "description": "爱如火...好像哪里不对劲"
+  },
+  {
+    "id": 15,
+    "title": "窃窃",
+    "type": "mh",
+    "category": "魅惑兔",
+    "playCount": 4132000,
+    "date": "2023-08-31",
+    "thumbnail": "images/recommended/qq.png",
+    "bvid": "BV1np4y1N74z",
+    "description": "今夜，忘掉一切烦闷，与我来一场窃窃的暧昧"
+  },
+  {
+    "id": 16,
+    "title": "不知羞",
+    "type": "mh",
+    "category": "魅惑兔",
+    "playCount": 199000,
+    "date": "2025-10-01",
+    "thumbnail": "images/recommended/bzx.png",
+    "bvid": "BV1xTHHzCEeD",
+    "description": "你还不来爱我～还在等什么～，国风戏腔原创"
+  }
+]

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="兰音工作室网站 - 专门为兰音Reine运营，提供音乐创作、商业合作等服务">
+    <meta name="keywords" content="兰音Reine, 虚拟偶像, 音乐制作, 商业合作">
+    
+    <title>兰音工作室</title>
+    
+    <!-- 样式表 -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- 预加载关键资源 -->
+    <link rel="preload" href="videos/logo.mp4" as="video" type="video/mp4">
+    
+    <!-- Favicon -->
+    <!-- 传统 Favicon 配置 -->
+<link rel="icon" type="image/x-icon" href="/ico/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/ico/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/ico/favicon-16x16.png">
+
+<!-- Apple 设备图标 -->
+<link rel="apple-touch-icon" sizes="180x180" href="/ico/apple-touch-icon.png">
+
+<!-- Android PWA 图标 -->
+<link rel="icon" type="image/png" sizes="192x192" href="/ico/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/ico/android-chrome-512x512.png">
+
+<!-- PWA 清单文件 -->
+<link rel="manifest" href="/ico/site.webmanifest"> 
+</head>
+
+<body>
+    <!-- 视频加载遮罩 -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <p>正在加载中...</p>
+    </div>
+
+
+    <!-- 导航栏 -->
+    <nav id="main-nav" class="main-nav">
+        <div class="nav-container">
+            <!-- Logo区域 - 视频播放后显示静态图片 -->
+            <div class="nav-logo" id="nav-logo">
+                <div class="nav-logo-inner" style="display:flex;align-items:center;gap:8px;">
+                    <!-- 小尺寸视频区域（左上角导航内） -->
+                    <div id="nav-logo-video-container" style="width:56px;height:56px;overflow:hidden;border-radius:6px;">
+                        <video id="logo-video" class="nav-logo-video" muted playsinline preload="metadata" autoplay width="56" height="56" poster="images/兰音工作室.webp" style="display:block;object-fit:cover;">
+                            <source src="videos/logo.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                        <!-- 静态备用 Logo（在视频不可用或播放结束后显示） -->
+                        <img id="logo-static" src="images/兰音工作室.webp" alt="兰音工作室" style="display:none; width:56px; height:56px; border-radius:6px;">
+                </div>
+            </div>
+            
+            <!-- 导航菜单 -->
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">首页</a></li>
+                <li><a href="#data" class="nav-link">个人介绍</a></li>
+                <li><a href="#recommended-list" class="nav-link">作品展示</a></li>
+                <li><a href="#fans" class="nav-link">近期动态</a></li>
+                <li><a href="#contact" class="nav-link">合作联系</a></li>
+                <li><a href="#about" class="nav-link">关于我们</a></li>
+            </ul>
+            
+            <!-- 移动端菜单按钮 -->
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main>
+        <!-- 首页区域 -->
+        <section id="home" class="section active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <!-- <h1 class="hero-title">兰音工作室</h1> -->
+                        <h1 class="hero-title">
+                            <img src="images/兰音工作室.webp" alt="兰音工作室" class="hero-logo" loading="eager" decoding="async">
+                        </h1>
+                    <p class="hero-subtitle">为兰音Reine进行音乐创作与商业合作</p>
+                    <div class="hero-stats">
+                        <div class="stat-item stat-large">
+                            <span class="stat-text"><a href="https://space.bilibili.com/698029620" target="_blank" rel="noopener noreferrer" class="stat-link">兰音Reine</a>——六边形战士&nbsp;&nbsp;&nbsp;百大up主</span>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="#recommended-list" class="btn btn-primary">欣赏作品</a>
+                        <a href="#contact" class="btn btn-secondary">商业合作</a>
+                    </div>
+                    <!-- 已移除首页浮动 promo 图片，XTNC 将在个人介绍区右侧显示，GFHFT 放在关于我们右侧 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 作品展示区域 -->
+        <section id="works" class="section">
+            <div class="container">
+                <!-- 内嵌数据展示（保留 #data 锚点，便于导航） -->
+                <div id="data" class="data-embedded">
+                    <h2 class="section-title">个人介绍</h2>
+                    <div class="about-intro" style="position:relative;">
+                        <p>兰音Reine：<a href="https://space.bilibili.com/698029620" target="_blank" rel="noopener noreferrer">在哔哩哔哩</a>，拥有219万粉丝，连续获得2023年和2024年的百大UP主</p>
+                        <p>以“开口跪”的绝美戏腔和纯粹清澈的嗓音，和充满个人风格的翻唱和诸多原创曲而出名，总播放量已达六亿。</p>
+                        <p>集作曲、作词、编曲、演唱、混音、曲绘、视频制作于一体的六边形战士，八天完成的三首原创音乐挑战过程：</p>
+                        <p class="highlight-videos">一片 <a href="https://www.bilibili.com/video/BV1aH4y157kK" target="_blank" rel="noopener noreferrer">视频</a>（纯享 <a href="https://www.bilibili.com/video/BV1vz421Q71P" target="_blank" rel="noopener noreferrer">视频</a>）
+                        &nbsp;&nbsp;一笑 <a href="https://www.bilibili.com/video/BV1NF4m1c7Cr" target="_blank" rel="noopener noreferrer">视频</a>（纯享 <a href="https://www.bilibili.com/video/BV16W421c7QT" target="_blank" rel="noopener noreferrer">视频</a>）
+                        &nbsp;&nbsp;往生歌 <a href="https://www.bilibili.com/video/BV1Kt42157Bw/" target="_blank" rel="noopener noreferrer">视频</a>（纯享 <a href="https://www.bilibili.com/video/BV1cK421475P" target="_blank" rel="noopener noreferrer">视频</a>）</p>
+                        <p>平均耗时一天完成一首的的纯音乐：第一首 <a href="https://www.bilibili.com/video/BV1WA4m1P7ki" target="_blank" rel="noopener noreferrer">视频</a>、第二首 <a href="https://www.bilibili.com/video/BV1pj42197c5" target="_blank" rel="noopener noreferrer">视频</a>、（即兴哼唱里构思的灵感）</p>
+                        <p class="live-info">直播时间：每周三晚七点半到九点半（周五概率刷新）<a href="https://live.bilibili.com/22696653" target="_blank" rel="noopener noreferrer">点击跳转直播间</a></p>
+                        <!-- XTNC 图片（个人介绍区右侧） -->
+                        <div class="side-promo side-promo-right" aria-hidden="true">
+                            <picture>
+                                <source srcset="images/xtnc.webp" type="image/webp">
+                                <img src="images/xtnc.png" alt="XTNC" class="side-promo-img" loading="lazy" decoding="async" width="600" height="1066">
+                            </picture>
+                        </div>
+                    </div>
+                </div>
+                <h2 class="section-title">作品展示</h2>
+                <div class="works-filter">
+                    <button class="filter-btn active" data-filter="all">全部作品</button>
+                    <button class="filter-btn" data-filter="original">原创音乐</button>
+                    <button class="filter-btn" data-filter="cover">翻唱作品</button>
+                    <button class="filter-btn" data-filter="xq">戏腔兔</button>
+                    <button class="filter-btn" data-filter="xt">仙兔兔</button>
+                    <button class="filter-btn" data-filter="mh">魅惑兔</button>
+                </div>
+
+                <!-- 推荐歌曲筛选与列表（集成在作品展示内） -->
+                <!-- 推荐歌曲筛选控件已由上方按钮替代 -->
+
+                <div id="recommended-list" class="recommended-list" style="margin-bottom: var(--spacing-lg);">
+                    <!-- 所有展示项（作品 / 推荐）由 JS 填充，使用统一卡片样式 -->
+                </div>
+                <!-- 音乐专辑（占位，稍后由用户提供链接填充） -->
+                <h3 class="section-subtitle">音乐专辑</h3>
+                <div class="collections-grid" id="collections-grid">
+                    <!-- 专辑卡片占位 -->
+                    <div class="collection-card placeholder">
+                        <div class="collection-info">
+                            <h4>一专（占位）</h4>
+                            <p>天兰夜</p>
+                        </div>
+                    </div>
+                    <div class="collection-card placeholder">
+                        <div class="collection-info">
+                            <h4>二专：</h4>
+                            <p>梦倾天下</p>
+                        </div>
+                    </div>
+                    <div class="collection-card placeholder">
+                        <div class="collection-info">
+                            <h4>三专：</h4>
+                            <p>形神合一</p>
+                        </div>
+                    </div>
+                    <div class="collection-card placeholder">
+                        <div class="collection-info">
+                            <h4>四专：</h4>
+                            <p>反转童话</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- （数据展示已集成到作品展示中） -->
+
+        <!-- 近期动态区域（替代原“粉丝互动”之后可能加回来） -->
+        <section id="fans" class="section">
+            <div class="container">
+                <h2 class="section-title">近期动态</h2>
+                <div class="updates-content" style="position:relative;">
+                    <!-- 将 tcy 图片作为右侧侧边宣传，与 XTNC / GFHFT 一致 -->
+                    <div class="side-promo side-promo-right side-promo-pos-b" aria-hidden="true">
+                        <!-- <picture>
+                            <source srcset="images/tcy.jpg" type="image/jpg">
+                            <img src="images/tcy.jpg" alt="兔次元" class="side-promo-img" loading="lazy" decoding="async" width="600" height="1066">
+                        </picture> -->
+                        <div class="side-promo side-promo-right side-promo-pos-b side-promo-tcy" aria-hidden="true">
+                            <img src="images/tcy.jpg" alt="兔次元回顾" class="side-promo-img" loading="lazy" decoding="async">
+                        </div>                       
+                    </div>
+                    <article class="update-item">
+                        <h3>重要活动</h3>
+                        <ul>
+                            <li>2025.10.26 — 《王者荣耀》共创之夜百战成诗演唱蚩奼 — <a href="https://t.bilibili.com/1122363851724029960?spm_id_from=333.1387.0.0" target="_blank" rel="noopener">查看</a></li></li>
+                            <li>2025.10.24 — 新收藏集约会日DLC上线
+                                 <a href="https://www.bilibili.com/blackboard/activity-Mz9T5bO5Q3.html?id=100309&type=dlc&f_source=post&from=offcial" target="_blank" rel="noopener">开抽！</a></li>
+                            </li>   
+                        </ul>
+                         <li>魔卡学院
+                                 <a href="https://www.bilibili.com/blackboard/garb/game.html?f_source=post&from=offcial" target="_blank" rel="noopener">启动！</a></li>
+                            </li>
+                    </article>                    
+                    <article class="update-item">
+                        <h3>兔次元线下演唱会回顾</h3>
+                        <ul>
+                            <li>2025.7.12 上海 — 动态: <a href="https://www.bilibili.com/opus/1089312751197618210" target="_blank" rel="noopener">查看</a> · 视频: <a href="https://www.bilibili.com/video/BV1S5tGzzESk/" target="_blank" rel="noopener">观看</a></li>
+                            <li>2025.8.9 北京 — 动态: <a href="https://www.bilibili.com/opus/1099420583117979687" target="_blank" rel="noopener">查看</a> · 视频: <a href="https://www.bilibili.com/video/BV1pue8ztEsS/" target="_blank" rel="noopener">观看</a></li>
+                            <li>2025.8.30 广州 — 动态: <a href="https://www.bilibili.com/opus/1107161836415877123" target="_blank" rel="noopener">查看</a> · 视频: <a href="https://www.bilibili.com/video/BV1N4HrzaEEt" target="_blank" rel="noopener">观看</a></li>
+                        </ul>
+                    </article>
+
+                    <article class="update-item">
+                        <li>2025.10.1 宜兴表演《泥的名字》动态: <a href="https://www.bilibili.com/opus/1118266744940527638" target="_blank" rel="noopener">查看</a></li>
+                    </article>
+
+                    <article class="update-item">
+                        <h3>线上演唱会回顾</h3>
+                        <ul>
+                            <li>2025.2.3 兰梦循音·新年3D演唱会 — <a href="https://www.bilibili.com/video/BV1c7PoeYEZP" target="_blank" rel="noopener noreferrer">观看</a></li>
+                            <li>2024.2.11 兰之韵·新年3D演唱会 — <a href="https://www.bilibili.com/video/BV1x4421w7yU" target="_blank" rel="noopener noreferrer">观看</a></li>
+                            <li>2023.10.14 Reine Reborn 演唱会 — <a href="https://www.bilibili.com/video/BV1ip4y1u7eU" target="_blank" rel="noopener noreferrer">观看</a></li>
+                            <li>2023.1.23 “人间万朵红”100万粉兔年纪念演唱会 — <a href="https://www.bilibili.com/video/BV1o84y1j7WN/" target="_blank" rel="noopener">观看</a></li>
+                            <li>2022.4.2 首场个人原创3D演唱会《月上兰夜》 — <a href="https://www.bilibili.com/video/BV1ta411477M/" target="_blank" rel="noopener">观看</a></li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 合作联系区域 -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">合作联系</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <h3>商务合作</h3>
+                            <p>business.lanyin@inxypro.com</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>音乐合作</h3>
+                            <p>2757776448@qq.com</p>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <h3>B站花火商单</h3>
+                            <p>通过B站花火平台联系</p>
+                        </div>
+                    </div>
+                    <!-- 将 TT promo 放在右侧独立列，便于通过 grid 控制位置并响应式适配 -->
+                    <div class="side-promo-col">
+                        <div class="side-promo side-promo-right-contact" aria-hidden="true">
+                            <img src="images/tt.jpg" alt="TT Promo" class="side-promo-img" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+        <!-- 关于我们区域 -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title">关于我们</h2>
+                <div class="about-content">
+                    <div class="about-intro">
+                        <h3>工作室简介</h3>
+                        <p>兰音工作室由兰音Reine成立于2023年10月14日，致力于兰音Reine的内容创作和品牌运营。</p>
+                        
+                        <h3>兰音Reine - 月亮国公主兔</h3>
+                        <p>拥有清澈动人的多声线嗓音，是一位全方位的音乐创作人。</p>
+                    </div>
+                    
+                    <!-- <div class="skills-grid">
+                        <div class="skill-item">
+                            <h4>作曲</h4>
+                            <p>原创音乐创作能力</p>
+                        </div>
+                        <div class="skill-item">
+                            <h4>编曲</h4>
+                            <p>专业音乐编排制作</p>
+                        </div>
+                        <div class="skill-item">
+                            <h4>演唱</h4>
+                            <p>多声线演唱技巧</p>
+                        </div>
+                        <div class="skill-item">
+                            <h4>和声</h4>
+                            <p>专业和声设计</p>
+                        </div>
+                        <div class="skill-item">
+                            <h4>混音</h4>
+                            <p>音频后期处理</p>
+                        </div>
+                        <div class="skill-item">
+                            <h4>PV制作</h4>
+                            <p>视频内容制作</p>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 额外链接：关于兰音Reine 联结汇总 -->
+        <section id="about-links" class="section">
+            <div class="container">
+                <h2 class="section-title" style="text-align:left; font-size:1.1rem;">兰音Reine</h2>
+                <div class="about-links-list">
+                    <p>Bilibili: <a href="https://space.bilibili.com/698029620" target="_blank" rel="noopener noreferrer">兰音Reine的个人空间</a></p>
+                    <p>网易云音乐: <a href="http://music.163.com/artist?id=46424022&userid=6377420845" target="_blank" rel="noopener noreferrer">兰音Reine - 歌手 - 网易云音乐</a></p>
+                    <p>QQ音乐: <a href="https://c6.y.qq.com/base/fcgi-bin/u?__=o3DdlXrhJrjO" target="_blank" rel="noopener noreferrer">兰音Reine - QQ音乐</a></p>
+                    <p>抖音: <a href="https://v.douyin.com/vYC6hQ0jpmw/" target="_blank" rel="noopener noreferrer">兰音Reine的抖音</a></p>
+                    <p>小红书: <a href="https://xhslink.com/m/1eHLM52vwWE" target="_blank" rel="noopener noreferrer">兰音Reine - 小红书</a></p>
+                    <p>模之屋: <a href="https://www.aplaybox.com/u/877680839/model" target="_blank" rel="noopener noreferrer">兰音Reine的个人主页 - 模之屋</a></p>
+                    <p>微博: <a href="https://www.weibo.com/u/7765507971" target="_blank" rel="noopener noreferrer">@兰音Reine的个人主页 - 微博</a></p>
+                    <p>YouTube: <a href="https://www.youtube.com/@Reine329" target="_blank" rel="noopener noreferrer">蘭音Reine - YouTube</a></p>
+                    <p>Twitter: <a href="https://x.com/yinLan919831986" target="_blank" rel="noopener noreferrer">蘭音Reine (@yinLan919831986) / X</a></p>
+                    <p>TikTok: <a href="https://www.tiktok.com/@lanyin_reine" target="_blank" rel="noopener noreferrer">Lanyin_Reine (@lanyin_reine) | TikTok</a></p>
+                    <h3>网站制作者：</h3>
+                    <p>@幽灵师IO — <a href="https://space.bilibili.com/33873420" target="_blank" rel="noopener noreferrer">幽灵师IO的个人空间</a></p>
+                    <p>（如果有问题或者好的意见欢迎交流）</p>
+                </div>
+                <!-- GFHFT 图片（关于链接区右侧） -->
+                <div class="side-promo side-promo-right-about" aria-hidden="true">
+                    <picture>
+                        <source srcset="images/gfhft.webp" type="image/webp">
+                        <img src="images/gfhft.jpg" alt="合作流程" class="side-promo-img" loading="lazy" decoding="async" width="600" height="1066">
+                    </picture>
+                </div>
+            </div>
+        </section>
+
+    <!-- 页脚 -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2023 兰音工作室. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript文件 -->
+    <script src="js/video-handler.js"></script>
+    <script src="js/data-manager.js"></script>
+    <script src="js/contact-form.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

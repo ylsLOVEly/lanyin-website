@@ -1,0 +1,1091 @@
+/* 
+ * 兰音工作室网站 - 主样式文件
+ * 包含网站的主要样式定义和布局
+ */
+
+/* CSS变量定义 - 便于统一管理和主题切换 */
+:root {
+    /* 主色调 - 根据兰音工作室品牌定位选择 */
+    --primary-color: #8a2be2; /* 紫色调，符合虚拟艺人科技感 */
+    --secondary-color: #4b0082;
+    --accent-color: #e6e6fa;
+    
+        /* 推荐歌曲子类别颜色  */
+    --xq-color: #e74c3c; /* 戏腔兔 - 红色 */
+    --xt-color: #3498db; /* 仙兔兔 - 蓝色 */
+    --mh-color: #9b59b6; /* 魅惑兔 - 紫色 */
+
+    /* 中性色调 */
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --text-light: #999999;
+    --background-light: #f8f9fa;
+    --background-white: #ffffff;
+    
+    /* 字体大小 */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 2rem;
+    --font-size-4xl: 2.5rem;
+    
+    /* 间距 */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    
+    /* 边框圆角 */
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 16px;
+    
+    /* 阴影 */
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 8px rgba(0,0,0,0.15);
+    --shadow-lg: 0 8px 16px rgba(0,0,0,0.2);
+    
+    /* 过渡效果 */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* 基础重置样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* 平滑滚动 */
+    font-size: 16px;
+}
+
+/* 启用滚动捕捉，便于上下滑动切换整屏展示 */
+html, body {
+    height: 100%;
+}
+body {
+    -webkit-overflow-scrolling: touch;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--background-white);
+    overflow-x: hidden;
+}
+
+/* 加载屏幕样式 */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--background-white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity var(--transition-slow), visibility var(--transition-slow);
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid var(--accent-color);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: var(--spacing-md);
+}
+
+/* NOTE: full-page logo/video container removed (not used). */
+
+/* 导航栏样式 */
+.main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* 基础背景（回退） */
+    background: rgba(7, 7, 7, 0.95);
+    /* Safari 和 WebKit 前缀支持 */
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-sm);
+    z-index: 1000;
+    transition: all var(--transition-normal);
+}
+
+.main-nav.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: var(--shadow-md);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.nav-logo {
+    height: 50px;
+    display: flex;
+    align-items: center;
+}
+
+.nav-logo img {
+    height: 100%;
+    width: auto;
+}
+
+/* 回退文本样式：当 logo 图片缺失或加载失败时显示 */
+.logo-fallback {
+    display: inline-block;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+/* 左上角 logo 的重播按钮（当自动播放被阻止时显示） */
+.logo-replay-btn {
+    margin-left: 8px;
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    border-radius: 6px;
+    border: none;
+    background: rgba(255,255,255,0.15);
+    color: #ffffff;
+    cursor: pointer;
+}
+.logo-replay-btn:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+/* 导航内小视频的压扁与裁剪样式 */
+#nav-logo-video-container {
+    overflow: hidden; /* 确保上/下超出部分被裁剪 */
+    display: inline-block;
+}
+.nav-logo-video {
+    width: 100%;
+    height: 100%;
+    /* 使用 contain 以确保整个 logo 可见（不被裁切）
+       这避免了原先 object-fit:cover 导致中间被裁切的问题 */
+    object-fit: contain;
+    object-position: center center;
+    background: transparent;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-xl);
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #ffffff; /* 默认白色，适配覆盖在英雄图上 */
+    font-weight: 500;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color);
+}
+
+/* 当导航条变为带白色背景（滚动或移动菜单打开）时，切换为深色文字以保证对比 */
+.main-nav.scrolled .nav-link,
+.nav-menu.active .nav-link {
+    color: var(--text-primary);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 2px;
+    background: var(--primary-color);
+}
+
+/* 移动端菜单按钮 */
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 4px;
+}
+
+.mobile-menu-btn span {
+    width: 25px;
+    height: 3px;
+    background: var(--text-primary);
+    transition: all var(--transition-fast);
+}
+
+/* 主内容区域 */
+main {
+    margin-top: 0; /* 取消顶栏与页面之间的空白 */
+}
+
+.section {
+    display: block;
+    /* 每个 section 最小高度保证充满视口，页面可以自由滚动为长页面 */
+    min-height: calc(100vh - 70px);
+    padding: var(--spacing-2xl) 0;
+}
+
+.section.active {
+    display: block;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* 首页英雄区域 */
+.hero-section {
+    /* 保证 hero 内容不会被固定导航遮挡：顶部内边距等于导航高度 */
+    padding-top: 70px;
+    height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 绝对定位的首页并列宣传图片（不改变文本流） */
+.abs-hero-promo {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    pointer-events: none; /* 图片不接收鼠标事件，避免遮挡交互 */
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 20px; /* 给图片一点出血空间 */
+    z-index: 0; /* 置于 hero 内容后面 */
+}
+
+.hero-content { z-index: 2; /* 确保文字在图片上方 */ }
+
+.promo-img { pointer-events: none; /* 保持不可交互 */ }
+
+/* 将 promo 图片放在最左与最右，且限制可视宽度与高度 */
+.promo-left { max-width: 340px; width: 20vw; max-height: 72vh; }
+.promo-right { max-width: 340px; width: 20vw; max-height: 72vh; }
+
+@media (max-width: 1024px) {
+    .promo-left, .promo-right { display: none; } /* 中小屏隐藏，以免遮挡主内容 */
+}
+
+/* 侧边宣传图（个人介绍右侧 / 关于我们右侧） */
+.side-promo { position: absolute; top: 8%; right: 0; width: 220px; pointer-events: none; z-index: 0; }
+.side-promo-right { right: 0; }
+.side-promo-right-about { position: absolute; top: 10%; right: 4%; width: 220px; }
+.side-promo-img { width: 100%; height: auto; object-fit: contain; border-radius: 8px; box-shadow: var(--shadow-sm); }
+
+@media (max-width: 1024px) {
+    .side-promo, .side-promo-right-about { display: none; }
+}
+
+/* 强制作品展示缩略图为 16:9（尽量统一） */
+.recommended-list .rec-thumb img, .work-thumbnail img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+/* Prevent recommended items from overflowing and blocking page content */
+.recommended-list { z-index: 2; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--spacing-lg); align-items: start; }
+.rec-item, .work-item { position: relative; z-index: 2; overflow: hidden; }
+.rec-thumb, .work-thumbnail { width: 100%; height: auto; }
+/* Limit thumbnail visible height so one image can't fill the whole page */
+.recommended-list .rec-thumb img, .work-thumbnail img { max-height: 260px; }
+
+/* Fallback guard: constrain any large images inside recommended/works lists */
+.recommended-list img, #recommended-list img, .recommended-list .rec-item img, .work-item img {
+    max-width: 100%;
+    max-height: 320px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+/* Place side promos vertically near middle of their parent containers */
+.about-intro .side-promo-right { top: 35%; transform: translateY(-35%); }
+.section#about-links { position: relative; }
+.section#about-links .side-promo-right-about { top: 35%; transform: translateY(-35%); }
+
+/* helper classes to tweak side-promo vertical position quickly */
+.side-promo-pos-a { top: 30% !important; transform: translateY(-30%) !important; }
+.side-promo-pos-b { top: 35% !important; transform: translateY(-35%) !important; }
+.side-promo-pos-c { top: 40% !important; transform: translateY(-40%) !important; }
+
+/* Ensure text/content sits above promotional side images */
+.about-intro, .about-links-list, .recommended-list { position: relative; z-index: 3; }
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5; /* ensure hero text sits above promos */
+    max-width: 800px;
+    padding: 0 var(--spacing-md);
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    margin-bottom: var(--spacing-lg);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Hero logo image (replace text) */
+.hero-logo {
+    width: 380px; /* larger hero logo */
+    max-width: 80%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    margin-bottom: var(--spacing-2xl);
+    opacity: 0.9;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-2xl);
+    margin-bottom: var(--spacing-2xl);
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+}
+
+.stat-label {
+    font-size: var(--font-size-lg);
+    opacity: 0.9;
+}
+
+/* 大尺寸的英雄统计文字（用于显示兰音Reine——六边形战士 百大up主） */
+.stat-large .stat-text {
+    display: inline-block;
+    font-size: clamp(1.25rem, 3.5vw, 2.25rem); /* 在手机-桌面间自适应 */
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.stat-link {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.stat-link:hover {
+    color: var(--accent-color);
+}
+
+/* 保证 data-stats 中的 + 可见 */
+.data-item h3 .plus {
+    color: inherit;
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* 按钮样式 */
+.btn {
+    display: inline-block;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border: none;
+    border-radius: var(--border-radius-md);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--font-size-base);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-align: center;
+    min-width: 140px;
+}
+
+.btn-primary {
+    background: var(--background-white);
+    color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--background-white);
+    border: 2px solid var(--background-white);
+}
+
+.btn-secondary:hover {
+    background: var(--background-white);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+/* 区域标题 */
+.section-title {
+    text-align: center;
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--spacing-2xl);
+    color: var(--text-primary);
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--primary-color);
+    margin: var(--spacing-md) auto;
+}
+
+/* 关于我们区域 */
+.about-content {
+    display: grid;
+    gap: var(--spacing-2xl);
+}
+
+.about-intro h3 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-md);
+    color: var(--primary-color);
+}
+
+.about-intro p {
+    margin-bottom: var(--spacing-lg);
+    font-size: var(--font-size-lg);
+    line-height: 1.8;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-xl);
+}
+
+.skill-item {
+    text-align: center;
+    padding: var(--spacing-xl);
+    background: var(--background-light);
+    border-radius: var(--border-radius-lg);
+    transition: transform var(--transition-normal);
+}
+
+.skill-item:hover {
+    transform: translateY(-5px);
+}
+
+.skill-item h4 {
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-lg);
+}
+
+/* 作品展示区域 */
+.works-filter {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-2xl);
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: 2px solid var(--primary-color);
+    background: transparent;
+    color: var(--primary-color);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-weight: 500;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* 特定类别按钮样式 - 新增 */
+.filter-btn[data-filter="xq"] {
+    border-color: var(--xq-color);
+    color: var(--xq-color);
+}
+
+.filter-btn[data-filter="xt"] {
+    border-color: var(--xt-color);
+    color: var(--xt-color);
+}
+
+.filter-btn[data-filter="mh"] {
+    border-color: var(--mh-color);
+    color: var(--mh-color);
+}
+
+
+.recommended-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.work-item {
+    background: var(--background-light);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    transition: transform var(--transition-normal);
+}
+
+.work-item:hover {
+    transform: translateY(-5px);
+}
+
+.work-thumbnail {
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    background: #ddd;
+    position: relative;
+    overflow: hidden;
+    background-size: cover; /* ensure full coverage */
+    background-position: center center;
+}
+
+.work-info {
+    padding: var(--spacing-lg);
+}
+
+.work-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+}
+
+/* 将播放量与日期合并为同一行，位于图片下方 */
+.work-meta {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.work-meta .work-plays::after {
+    content: '·';
+    margin-left: 0.5rem;
+    color: var(--text-light);
+}
+
+/* 数据展示区域 */
+.data-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.data-item {
+    text-align: center;
+    padding: var(--spacing-xl);
+    background: var(--background-light);
+    border-radius: var(--border-radius-lg);
+}
+
+.data-item h3 {
+    font-size: var(--font-size-3xl);
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* 修复：确保数据统计标题中的数字和符号可见（防止被 text-gradient 或 -webkit-text-fill-color 隐藏） */
+.data-item h3 {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    -webkit-text-fill-color: initial !important;
+    color: var(--primary-color) !important;
+}
+
+.data-item h3 .plus {
+    display: inline-block;
+    margin-left: 4px;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.charts-container {
+    background: var(--background-light);
+    padding: var(--spacing-xl);
+    border-radius: var(--border-radius-lg);
+    height: 400px;
+}
+
+/* 粉丝互动区域 */
+.fan-intro {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.fan-intro h3 {
+    font-size: var(--font-size-2xl);
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.resource-item {
+    background: var(--background-light);
+    padding: var(--spacing-xl);
+    border-radius: var(--border-radius-lg);
+    text-align: center;
+}
+
+.resource-item h4 {
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.resource-item p {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.download-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.download-btn:hover {
+    background: var(--secondary-color);
+}
+
+/* 合作联系区域 */
+/* 将整个联系块（文字 + TT 图片）作为一个整体居中显示 */
+.contact-content {
+    display: flex;
+    justify-content: center; /* 将文字列和图片列一起居中 */
+    align-items: flex-start;
+    gap: var(--spacing-2xl);
+    padding: var(--spacing-md) 0;
+}
+
+/* ensure contact-content is positioned so promo can be absolute inside it */
+.contact-content { position: relative; }
+
+/* Tcy specific tweaks: slightly larger and nudged left (via smaller right offset) */
+.side-promo-tcy { width: 260px; right: 32%; }
+.side-promo-tcy .side-promo-img { width: 100%; }
+
+.side-promo-right-contact { position: relative; top: 0; right: 0; width: 220px; pointer-events: none; z-index: 0; margin-left: 8px; transform: translateX(12px); }
+.side-promo-right-contact .side-promo-img { width: 100%; height: auto; object-fit: contain; }
+
+/* left column for contact text; centered as part of the contact block */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    align-items: flex-start;
+    text-align: left;
+    width: 480px; /* fixed width for consistent centering */
+}
+
+.contact-item {
+    background: var(--background-light);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+}
+
+.contact-item h3 {
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.cooperation-process ol {
+    margin-left: var(--spacing-lg);
+}
+
+.cooperation-process li {
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.6;
+}
+
+/* 页脚样式 */
+.main-footer {
+    background: var(--text-primary);
+    color: white;
+    text-align: center;
+    padding: var(--spacing-xl) 0;
+}
+
+/* 响应式设计将在responsive.css中处理 */
+
+/* 动画定义 */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 如果浏览器不支持 backdrop-filter（或 -webkit-backdrop-filter），提供更明显的半透明回退色 */
+@supports not ((-webkit-backdrop-filter: blur(0)) or (backdrop-filter: blur(0))) {
+    .main-nav {
+        /* 稍微加深背景色，替代模糊效果 */
+        background: rgba(7, 7, 7, 0.98);
+    }
+}
+
+/* 音乐专辑（Collections）样式 */
+.collections-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.collection-card {
+    background: var(--background-light);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition-normal);
+}
+
+.collection-card:hover {
+    transform: translateY(-6px);
+}
+
+/* .collection-thumb removed: replaced by .collection-media / .collection-cover-square */
+
+/* 横向布局：左图右文 */
+.collection-card.horizontal {
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.collection-card.horizontal .collection-media {
+    width: 320px; /* 更长更大的图片 */
+    min-width: 260px;
+    height: auto;
+    background-size: cover;
+    background-position: center;
+}
+
+.collection-card.horizontal .collection-info {
+    flex: 1;
+    padding: var(--spacing-lg);
+}
+
+/* 响应式：在窄屏上堆叠为竖向 */
+@media (max-width: 820px) {
+    .collection-card.horizontal {
+        flex-direction: column;
+    }
+    .collection-card.horizontal .collection-media {
+        width: 100%;
+        height: 260px;
+        min-width: auto;
+    }
+}
+
+.collection-info {
+    padding: var(--spacing-md);
+}
+
+.collection-info h4 {
+    margin-bottom: var(--spacing-sm);
+    color: var(--primary-color);
+}
+
+/* 更大的标题和更宽的交互区域，方便鼠标点击 */
+.collection-title {
+    font-size: 1.25rem; /* 略大 */
+    font-weight: 700;
+}
+
+.collection-desc {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.collection-card.placeholder .collection-info p {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+/* 专辑曲目列表 */
+.collection-tracks {
+    list-style: none;
+    margin-top: var(--spacing-sm);
+    padding-left: 0;
+}
+.collection-tracks li {
+    margin-bottom: 6px;
+}
+
+.collection-tracks a {
+    color: var(--text-primary);
+    text-decoration: none; /* 通过样式提示可点击，不依赖下划线 */
+    font-size: 1rem; /* 略大，便于点击 */
+    display: flex; /* 让链接占满整行并支持右侧图标 */
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 14px; /* 更大的点击区域 */
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+/* 鼠标或键盘悬停时突出显示整个行，便于命中 */
+.collection-tracks li a:hover,
+.collection-tracks li a:focus {
+    background: rgba(138, 43, 226, 0.08);
+    color: var(--primary-color);
+    outline: none;
+}
+
+/* 如果希望显示右侧箭头（可选），使用伪元素： */
+.collection-tracks li a::after {
+    content: '\00BB'; /* » as a subtle chevron */
+    color: var(--text-light);
+    margin-left: 8px;
+    font-size: 0.9rem;
+}
+
+/* 使整张卡片在获得焦点时可见（键盘导航） */
+.collection-card:focus {
+    box-shadow: 0 6px 20px rgba(138,43,226,0.12);
+    transform: translateY(-6px);
+    outline: 2px solid rgba(138,43,226,0.12);
+}
+
+/* 正方形封面显示在专辑名下 */
+.collection-cover-square {
+    width: 140px;
+    height: 140px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    margin: var(--spacing-md) auto;
+    box-shadow: var(--shadow-sm);
+}
+
+/* 推荐歌曲样式 */
+.recommend-intro {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-secondary);
+}
+
+.highlight-videos {
+    font-size: 1.05rem; /* 稍微放大 */
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.highlight-videos a { font-weight: 700; color: var(--primary-color); text-decoration: none; }
+
+.live-info { margin-top: 8px; font-weight: 600; color: var(--primary-color); }
+
+.recommended-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-md);
+}
+
+/* Ensure anchored scrolling lands items below the fixed navigation */
+#recommended-list {
+    scroll-margin-top: 90px; /* approximately nav height */
+}
+
+.rec-item {
+    display: flex;
+    gap: var(--spacing-md);
+    background: var(--background-light);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    align-items: stretch;
+}
+
+.rec-thumb img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9; /* ensure 16:9 display */
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.rec-item .rec-thumb { flex: 0 0 auto; }
+
+.rec-info {
+    flex: 1;
+}
+
+.rec-meta {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.rec-title { margin: 0 0 6px 0; }
+.rec-title a { color: var(--primary-color); text-decoration: none; font-weight:700; }
+.rec-desc { color: var(--text-primary); margin-bottom: 10px; }
+.rec-foot { display:flex; gap:12px; color:var(--text-secondary); font-size:0.95rem; align-items:center; }
+
+@media (max-width: 820px) {
+    .rec-item { flex-direction: row; }
+    .rec-thumb img { aspect-ratio: 16 / 9; width: 120px; height: auto; }
+}
+
+/* Navigation logo static fallback and sizing */
+/* 使用 contain 保证整个 Logo 可见（不裁切） */
+#nav-logo .logo-fallback, #logo-static { display: inline-block; width: 56px; height: 56px; object-fit: contain; border-radius: 6px; }
+
+/* Cooperation image: vertical, scale proportionally without crop */
+.cooperation-img { width: 100%; max-width: 400px; height: auto; display: block; margin-top: 12px; border-radius: 8px; }
+
+/* 首页并列宣传图片（左 xtnc.png，右 gfhft.jpg）
+   - 两图按等比例显示并保持相同可视高度
+   - 使用 object-fit: contain 保持完整画面，不裁切主体
+   - 建议对源文件进行压缩并生成 WebP / 多分辨率图以适配慢网络 */
+.home-promo-images {
+    justify-content: center;
+    align-items: stretch;
+    gap: var(--spacing-md);
+}
+.promo-img {
+    display: block;
+    width: 48%;
+    max-width: 520px;
+    /* 以相同高度展示两张图片：使用 height 并 auto 宽度会破坏响应，
+       因此设定 max-height 并使用 object-fit 保持比例 */
+    max-height: 420px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+}
+.promo-left { align-self: center; }
+.promo-right { align-self: center; }
+
+@media (max-width: 820px) {
+    .home-promo-images { flex-direction: column; }
+    .promo-img { width: 100%; max-width: 100%; max-height: 360px; }
+}
+
+/* Reduce reflow/flicker: reserve image space with intrinsic size where possible */
+img[loading="lazy"] { will-change: transform, opacity; }
